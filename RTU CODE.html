@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizal Technological University - Books and School Uniforms Appointment System</title>
+<link rel="icon" href="rtu-logo.png">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--tx:#14213d;--mut:#5b6478;--bd:#d9deea;--pri:#1d3b8b;--pt:#fff;--acc:#f2b705;--ok:#17814a;--okb:#e1f5e9;--no:#b82a36;--nob:#fbe3e5;--hd:#17306f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--card:#171e33;--tx:#e8ecf7;--mut:#9aa5c0;--bd:#2b3556;--pri:#7c9cff;--pt:#0b1020;--ok:#4ade80;--okb:#12301f;--no:#ff7b86;--nob:#3a1a1f}}
+:root[data-theme="dark"]{--bg:#0e1322;--card:#171e33;--tx:#e8ecf7;--mut:#9aa5c0;--bd:#2b3556;--pri:#7c9cff;--pt:#0b1020;--ok:#4ade80;--okb:#12301f;--no:#ff7b86;--nob:#3a1a1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;font-family:"Times New Roman",Times,serif!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Times New Roman",Times,serif}
+h1,h2,h3,button,label,input,select,nav,.steps{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 14px}
+header{background:var(--hd);color:#fff;padding:12px 0 0;border-bottom:4px solid var(--acc)}
+header h1{font-size:20px;line-height:1.25;margin:0;letter-spacing:.5px}header h1 span{display:block;font-size:14px;font-weight:400;color:#f2d46b;letter-spacing:.3px}.brand{display:flex;align-items:center;gap:12px;padding-bottom:10px}.brand img,.badge{width:64px;height:64px;border-radius:50%;flex:none}.badge{display:flex;align-items:center;justify-content:center;background:var(--acc);color:#17306f;font-weight:700;font-size:18px}
+nav button{background:transparent;color:#c9d4f5;border:0;border-bottom:3px solid transparent;padding:7px 12px;font-size:14px;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:14px 0}
+h2{margin:0 0 10px;font-size:18px}h3{margin:16px 0 8px;font-size:15px}
+.steps{display:flex;gap:4px;margin:14px 0;overflow-x:auto}
+.steps span{flex:1;min-width:64px;text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;background:var(--bd);color:var(--mut)}
+.steps .on{background:var(--pri);color:var(--pt)}.steps .dn{background:var(--okb);color:var(--ok)}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px}
+input[type=checkbox]{width:auto}
+.btn{background:var(--pri);color:var(--pt);border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:var(--pri);border:1px solid var(--pri)}.btn.d{background:var(--no);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.day,.win{border:2px solid var(--bd);border-radius:8px;padding:8px 4px;text-align:center;color:var(--tx);font-size:14px;cursor:pointer;background:var(--card)}
+.ok{background:var(--okb);border-color:var(--ok)}.full{background:var(--nob);border-color:var(--no);opacity:.7;cursor:not-allowed}
+.day small,.win small{display:block;color:var(--mut);font-family:system-ui,sans-serif}
+.sel{outline:3px solid var(--acc)}
+.tw{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:center}td:first-child,th:first-child{text-align:left}
+.q button{width:26px;height:26px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+.q button:disabled{opacity:.4}
+.tb{position:sticky;top:env(safe-area-inset-top,0px);background:var(--acc);color:#222;text-align:center;padding:7px;font:700 14px system-ui,sans-serif;z-index:5}
+.msg{background:var(--nob);color:var(--no);padding:8px 12px;border-radius:8px;margin:10px 0;font-family:system-ui,sans-serif}
+.msg.good{background:var(--okb);color:var(--ok)}
+.slip{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;border:2px dashed var(--pri);border-radius:10px;padding:14px}
+.slip ul{margin:8px 0;padding-left:4px;list-style:none}
+.mut{color:var(--mut);font-size:13px}
+body{font-size:19px}input,select,.btn{font-size:18px}label{font-size:16px}nav button{font-size:16px}header h1{font-size:26px}header h1 span{font-size:18px}h2{font-size:25px}h3{font-size:20px}.steps span{font-size:15px;min-width:120px;flex:1 0 auto}table{font-size:18px}.day,.win{font-size:17px}.mut{font-size:15px}.msg{font-size:17px}.q button{width:32px;height:32px;font-size:18px}.brand img,.badge{width:76px;height:76px}
+@media print{header,.row,.steps,.tb,.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<header><div class="w"><div class="brand"><img src="rtu-logo.png" alt="RTU logo" width="64" height="64" onerror="this.outerHTML='<div class=badge>RTU</div>'"><h1>RIZAL TECHNOLOGICAL UNIVERSITY<span>BOOKS AND SCHOOL UNIFORMS APPOINTMENT SYSTEM</span></h1></div><nav id="nav"></nav></div></header>
+<div id="tb" class="tb" hidden></div>
+<main class="w" id="app"></main>
+<p class="w mut noprint">Reservations are stored only in this browser, and payment and email are simulated.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>"₱"+n.toLocaleString("en-PH"),E=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const BR=["Boni, Mandaluyong","Pasig Campus"],TY=["Books Only","Uniforms Only","Books & Uniforms Package"],MD=["Individual","Sibling / Group"],YL=["Freshmen (1st Year)","Sophomore (2nd Year)","Junior (3rd Year)","Senior (4th Year)"];
+const WIN=["09:00 AM – 10:00 AM","10:00 AM – 11:00 AM","11:00 AM – 12:00 PM","01:00 PM – 02:00 PM","02:00 PM – 03:00 PM","03:00 PM – 04:00 PM"],CAP=5,SZ=["S","M","L","XL"];
+const CAT=[
+{id:"b1",c:"6524",k:"book",n:"Readings in Philippine History.",p:325,s:{std:12}},
+{id:"b2",c:"6531",k:"book",n:"The Life and Works of Jose Rizal",p:400,s:{std:8}},
+{id:"b3",c:"6557",k:"book",n:"National Service Training Program 2023 Edition",p:450,s:{std:0}},
+{id:"b4",c:"6563",k:"book",n:"Pathfit 1 Movement Competency Training: Gearing for Lifelong Fitness",p:440,s:{std:15}},
+{id:"b5",c:"6646",k:"book",n:"Pathfit 3 Move to Improve Dance and Fitness for a Healthier You",p:440,s:{std:15}},
+{id:"b6",c:"6559",k:"book",n:"Understanding Research Design and Methods Basic Business Approach for Undergraduate Level",p:275,s:{std:15}},
+{id:"b7",c:"6609",k:"book",n:"Basic of MICROECONOMICS",p:300,s:{std:15}},
+{id:"b8",c:"6486",k:"book",n:"Total Quality Management an Introduction",p:375,s:{std:15}},
+{id:"b9",c:"6487",k:"book",n:"INTERNATIONAL BUSINESS AND TRADE: Concepts, Insight, and Best Practices",p:400,s:{std:15}},
+{id:"b10",c:"6616",k:"book",n:"Productivity and Quality Tools For Enhanced Performance",p:425,s:{std:15}},
+{id:"b11",c:"6608",k:"book",n:"Facilities and Management Second Edition",p:500,s:{std:15}},
+{id:"b12",c:"6613",k:"book",n:"Management Information System",p:350,s:{std:15}},
+{id:"b13",c:"6651",k:"book",n:"Obligations and Contracts Second Edition",p:425,s:{std:15}},
+{id:"b14",c:"6612",k:"book",n:"Introduction to Human Resource Management",p:395,s:{std:15}},
+{id:"b15",c:"6709",k:"book",n:"Advanced Human Behavior Organizations with Ethics",p:450,s:{std:15}},
+{id:"b16",c:"6537",k:"book",n:"Labor Law and Legislation Second Edition",p:525,s:{std:15}},
+
+{id:"u1",k:"uni",n:"Male Blouse/Polo",p:515,s:{S:6,M:9,L:4,XL:0,}},
+{id:"u2",k:"uni",n:"Female Blouse/Polo",p:525,s:{S:7,M:8,L:5,XL:2}},
+{id:"u3",k:"uni",n:"Skirt",p:425,s:{S:5,M:7,L:6,XL:3}},
+{id:"u4",k:"uni",n:"Male Slacks",p:530,s:{S:4,M:8,L:6,XL:2}},
+{id:"u5",k:"uni",n:"Female Slacks",p:510,s:{S:5,M:6,L:5,XL:0}},
+{id:"u6",k:"uni",n:"PE Shirt",p:355,s:{S:10,M:10,L:8,XL:5}},
+{id:"u7",k:"uni",n:"PE Jogging Pants",p:450,s:{S:7,M:0,L:6,XL:4}},
+{id:"u8",k:"uni",n:"NSTP Shirt",p:355,s:{S:9,M:12,L:9,XL:4}}];
+const KEY="rtu-res-v1";let DB={res:[]};
+try{DB=JSON.parse(localStorage.getItem(KEY))||DB}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const F0=()=>({br:0,ty:2,md:0,sid:"",name:"",yl:"",course:"",email:"",extra:""});
+let S={tab:"r",step:0,f:F0(),cart:{},date:"",win:-1,hold:0,msg:"",note:"",ref:"",rs:null,cc:0,look:null};
+const live=r=>["Reserved","Paid","Claimed"].includes(r.status),open=r=>r.status==="Reserved"||r.status==="Paid";
+const sweep=()=>{DB.res.forEach(r=>{if(r.status==="Reserved"&&Date.now()>r.exp)r.status="Expired"});save()};
+const R=ref=>DB.res.find(r=>r.ref===ref);
+const used=id_sz=>DB.res.filter(live).reduce((a,r)=>a+r.items.filter(i=>i.id+"|"+i.sz===id_sz).reduce((b,i)=>b+i.q,0),0);
+const left=(id,sz)=>CAT.find(c=>c.id===id).s[sz]-used(id+"|"+sz)-(S.cart[id+"|"+sz]||0);
+const tot=()=>Object.entries(S.cart).reduce((a,[k,q])=>a+q*CAT.find(c=>c.id===k.split("|")[0]).p,0);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nd=ds=>new Date(ds+"T00:00").toLocaleDateString("en-PH",{dateStyle:"full"});
+const days=()=>{const o=[];for(let i=1;o.length<14;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())o.push(d)}return o};
+const seed=(ds,w,b)=>(+ds.slice(8)*5+w*3+b*2)%7%6;
+const rem=(ds,w,b,ex)=>Math.max(0,CAP-seed(ds,w,b)-DB.res.filter(r=>live(r)&&r.br===b&&r.date===ds&&r.win===w&&r.ref!==ex).length);
+const M=()=>{const m=S.msg;S.msg="";return m?`<div class="msg">${m}</div>`:""};
+const N=()=>{const m=S.note;S.note="";return m?`<div class="msg good">${m}</div>`:""};
+const ST=n=>`<div class="steps">${["User Type","Terms and Conditions","School Branch and Transaction Type","Schedule","Item Reservation","Reviewing of Reserved Items","Payment Method","E-Slip"].map((t,i)=>`<span class="${i===n?"on":i<n?"dn":""}">${i+1}. ${t}</span>`).join("")}</div>`;
+const O=(a,s)=>a.map((t,i)=>`<option value="${i}" ${i===s?"selected":""}>${t}</option>`).join("");
+const L=(id,sz,q)=>{const c=CAT.find(x=>x.id===id);return `${q} × ${c.n}${sz==="std"?"":" ("+sz+")"} — ${fmt(q*c.p)}`};
+const pick=ex=>{const b=S.f.br;return `<div class="grid">${days().map(d=>{const k=iso(d),t=WIN.reduce((a,_,w)=>a+rem(k,w,b,ex),0);return `<button class="day ${t?"ok":"full"} ${S.date===k?"sel":""}" ${t?"":"disabled"} onclick="S.date='${k}';go(1)"><b>${d.toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric"})}</b><small>${t?t+" slots left":"Full"}</small></button>`}).join("")}</div>${S.date?`<h3>${nd(S.date)}</h3><div class="grid">${WIN.map((w,i)=>{const r=rem(S.date,i,b,ex);return `<button class="win ${r?"ok":"full"}" ${r?"":"disabled"} onclick="slot(${i})">${w}<small>${r?r+" left":"Full"}</small></button>`}).join("")}</div>`:`<p class="mut">Green dates have open slots. Red dates are full. Pick a date to see its time windows.</p>`}`};
+const slip=r=>`<div class="slip"><div id="qr" data-t="${r.ref}|${r.sid}|${r.date}|${r.win}" style="background:#fff;padding:6px;border-radius:6px;min-width:100px;color:#000"></div><div><b>E-Slip ${r.ref}</b><br>${E(r.name)} (${E(r.sid)})<br>${YL[r.yl]?YL[r.yl]+", ":""}${E(r.course)}<br>${BR[r.br]}, ${TY[r.ty]}<br><b>${nd(r.date)}, ${WIN[r.win]}</b><br>Status: <b>${r.status}</b>${r.pay?" via "+r.pay:""}<ul>${r.items.map(i=>`<li>☐ ${L(i.id,i.sz,i.q)}</li>`).join("")}</ul><b>Total ${fmt(r.total)}</b></div></div>`;
+const TB=(k,sizes)=>`<div class="tw"><table><tr><th>${k==="book"?"Books":"Uniforms"}</th>${sizes.map(s=>`<th>${s==="std"?"Qty":s}</th>`).join("")}</tr>${CAT.filter(c=>c.k===k).map(c=>`<tr><td>${c.n}<br><small class="mut">${fmt(c.p)}</small></td>${sizes.map(s=>{const l=left(c.id,s),q=S.cart[c.id+"|"+s]||0;return `<td class="q">${l<=0&&!q?`<small class="mut">Out of stock</small>`:`<button onclick="adj('${c.id}','${s}',-1)">−</button> ${q} <button ${l<=0?"disabled":""} onclick="adj('${c.id}','${s}',1)">+</button><br><small class="mut">${l} left</small>`}</td>`}).join("")}</tr>`).join("")}</table></div>`;
+const BM=()=>{const m=S.bm;S.bm="";return m?`<div class="msg ${S.bok?"good":""}">${m}</div>`:""};
+const BK=()=>`<h3>Books</h3><label>Type the book code you want to purchase</label><div class="row" style="margin-top:0"><input id="bc" placeholder="e.g. 6524" style="flex:1;min-width:160px;text-transform:uppercase" onkeydown="if(event.key==='Enter')addBk()"><button class="btn" onclick="addBk()">Add book</button></div><p class="mut">Sample codes for this demo: 6524, 6531, 6563, 6646.</p>${BM()}<ul>${CAT.filter(c=>c.k==="book"&&S.cart[c.id+"|std"]).map(c=>`<li>${c.c}: ${c.n}, ${fmt(c.p)} × ${S.cart[c.id+"|std"]} <button class="btn g" onclick="adj('${c.id}','std',-1)">Remove one</button></li>`).join("")}</ul>`;
+const V={
+s0:()=>`${ST(0)}<div class="card"><h2>Select User Type</h2><p>Are you a student or a staff member?</p><div class="row"><button class="btn" onclick="S.step=1;go()">I am a Student</button><button class="btn g" onclick="tab('s')">I am a Staff Member</button></div></div>`,
+s1:()=>`${ST(1)}<div class="card"><h2>Terms and conditions</h2><p>Please accept the data privacy notice and the reservation guidelines to continue.</p><ol><li>Users must provide accurate and complete student information when making reservations.</li><li>Each student is allowed only one active reservation schedule at a time.</li><li>All reservations are subject to available stocks and appointment slots.</li><li>Confirmed reservations cannot be edited. Users must cancel and rebook to make changes.</li><li>Unpaid reservations may be cancelled after the payment deadline.</li><li>Users must arrive on time and present their reservation slip, QR code, and valid School ID when claiming items.</li><li>Failure to attend a scheduled appointment without cancellation may result in restrictions on future bookings.</li><li>Personal information will be handled responsibly and used only for legitimate school-related purposes.</li><li>By using the system, users agree to follow the reservation policies and these Terms and Conditions.</li></ol><label style="font-weight:400"><input type="checkbox" onchange="$('#n1').disabled=!this.checked"> I agree to the terms and the data privacy notice</label><div class="row"><button id="n1" class="btn" disabled onclick="S.step=2;go()">Accept and continue</button></div></div>`,
+s2:()=>{const f=S.f;return `${ST(2)}<div class="card"><h2>School Branch and Transaction Type</h2><label>Campus</label><select onchange="S.f.br=+this.value">${O(BR,f.br)}</select><label>Transaction type</label><select onchange="S.f.ty=+this.value">${O(TY,f.ty)}</select><label>Booking mode</label><select onchange="S.f.md=+this.value">${O(MD,f.md)}</select><div class="row"><button class="btn g" onclick="S.step=1;go()">Back</button><button class="btn" onclick="S.step=3;S.date='';go()">Choose a date</button></div></div>`},
+s3:()=>`${ST(3)}<div class="card"><h2>Pick a date and time</h2>${M()}${pick()}<p class="mut">Choosing a time holds it for 15 minutes while you finish booking.</p><div class="row"><button class="btn g" onclick="S.step=2;go()">Back</button></div></div>`,
+s4:()=>{const f=S.f,t=f.ty,ip=(k,l,ty="text")=>`<label>${l}</label><input type="${ty}" value="${E(f[k])}" oninput="S.f.${k}=this.value">`;return `${ST(4)}<div class="card"><h2>Student information</h2>${M()}${ip("sid","Student Number")}${ip("name","Full name")}<label>Year Level</label><select onchange="S.f.yl=this.value"><option value="">Select year level</option>${YL.map((t,i)=>`<option value="${i}" ${f.yl===""+i?"selected":""}>${t}</option>`).join("")}</select>${ip("course","Department and Course")}${ip("email","Active email address","email")}${f.md?ip("extra","Other students in this booking (names, comma-separated)"):""}</div><div class="card"><h2>Reserve items</h2>${t!==1?BK():""}${t!==0?TB("uni",SZ):""}<p><b>Total: ${fmt(tot())}</b></p><div class="row"><button class="btn g" onclick="S.step=3;go()">Back</button><button class="btn" onclick="nx4()">Review booking</button></div></div>`},
+s5:()=>{const f=S.f;return `${ST(5)}<div class="card"><h2>Review and confirm</h2><p><b>${E(f.name)}</b> (${E(f.sid)})<br>${YL[f.yl]}, ${E(f.course)}<br>${E(f.email)}${f.md&&f.extra?"<br>With: "+E(f.extra):""}</p><p>${BR[f.br]}, ${TY[f.ty]}, ${MD[f.md]}<br><b>${nd(S.date)}, ${WIN[S.win]}</b></p><ul>${Object.entries(S.cart).map(([k,q])=>{const[i,s]=k.split("|");return `<li>${L(i,s,q)}</li>`}).join("")}</ul><p><b>Total ${fmt(tot())}</b></p><p class="mut">Check every detail. A confirmed booking cannot be edited, only rescheduled or cancelled.</p><div class="row"><button class="btn g" onclick="S.step=4;go()">Back</button><button class="btn" onclick="conf()">Confirm Reservation</button></div></div>`},
+s6:()=>{const r=R(S.ref);return `${ST(6)}<div class="card"><h2>Reservation held for 24 hours</h2><p class="mut">Reference Number</p><h1 style="margin:0 0 6px">${r.ref}</h1><p>Amount due: <b>${fmt(r.total)}</b>. Unpaid reservations are released after ${new Date(r.exp).toLocaleString("en-PH")}.</p><label>Payment method</label><select id="pm">${O(["Online Payment","On-site cashier"],0)}</select><div class="row"><button class="btn" onclick="pay()">Continue</button></div></div>`},
+s7:()=>{const r=R(S.ref);return `${ST(7)}<div class="card"><h2>You are booked</h2><div class="msg good">Confirmation email sent to ${E(r.email)} (simulated) with your E-Slip, QR code and checklist.</div>${slip(r)}<h3>How to claim your items</h3>${r.pay.startsWith("Cashier")?"<ol><li>Go to the RTU Cashier and pay for your reservation.</li><li>Then proceed to the RTU Business Affairs Office to claim your books and uniforms.</li></ol>":"<ol><li>Your online payment has been recorded.</li><li>Claim your books and uniforms at the RTU Business Affairs Office.</li></ol>"}<h3>Bring on your pickup date</h3><ul><li>Valid school ID or registration form</li><li>This E-Slip, printed or on your phone</li></ul><p class="mut">To print, use Export, then PDF, on this page.</p><div class="row noprint"><button class="btn" onclick="fresh()">Start another booking</button></div></div>`},
+rs:()=>`<div class="card"><h2>Reschedule ${S.rs}</h2>${pick(S.rs)}<div class="row"><button class="btn g" onclick="S.rs=null;S.tab='m';go()">Keep current schedule</button></div></div>`,
+mng:()=>{const r=S.look&&R(S.look);return `<div class="card"><h2>Manage appointment</h2>${M()}<label>Reference Number</label><input id="lr"><label>Student Number</label><input id="ls"><div class="row"><button class="btn" onclick="look()">Find reservation</button></div></div>${r?`<div class="card">${N()}${slip(r)}${open(r)?(S.cc?`<div class="row"><b>Cancel this reservation?</b><button class="btn d" onclick="setSt('${r.ref}','Cancelled','Reservation cancelled. The slot and stock are back in the public pool.')">Yes, cancel</button><button class="btn g" onclick="S.cc=0;go(1)">Keep it</button></div>`:`<div class="row"><button class="btn" onclick="S.rs='${r.ref}';S.f.br=${r.br};S.date='';S.tab='r';go()">Reschedule</button><button class="btn g" onclick="S.cc=1;go(1)">Cancel reservation</button></div>`):`<p class="mut">This reservation is ${r.status.toLowerCase()} and cannot be changed.</p>`}</div>`:""}`},
+staff:()=>{const r=S.look&&R(S.look);return `<div class="card"><h2>Staff desk: verify and claim</h2><p class="mut">Stands in for the QR scanner. Enter the Reference Number from the E-Slip.</p>${M()}<input id="lr"><div class="row"><button class="btn" onclick="look(1)">Verify</button></div></div>${r?`<div class="card">${N()}${r.date!==iso(new Date())&&open(r)?`<div class="msg">Scheduled for ${nd(r.date)}, not today.</div>`:""}${slip(r)}<div class="row">${r.status==="Reserved"?`<button class="btn" onclick="setSt('${r.ref}','Paid','Payment recorded at the cashier.','Cashier (on-site)')">Record cashier payment</button>`:r.status==="Paid"?`<button class="btn" onclick="setSt('${r.ref}','Claimed','Items handed over. Transaction closed.')">Hand over items and close</button>`:`<b>Status: ${r.status}. Nothing to hand over.</b>`}</div></div>`:""}`}
+};
+function go(keep){sweep();$("#nav").innerHTML=[["r","Reserve"],["m","Manage Appointment"],["s","Staff Desk"]].map(([k,t])=>`<button class="${S.tab===k?"on":""}" onclick="tab('${k}')">${t}</button>`).join("");$("#app").innerHTML=S.tab==="r"?(S.rs?V.rs():V["s"+S.step]()):S.tab==="m"?V.mng():V.staff();const q=$("#qr");if(q){if(window.QRCode)new QRCode(q,{text:q.dataset.t,width:120,height:120});else q.textContent=q.dataset.t}if(!keep)window.scrollTo(0,0)}
+function tab(k){S.tab=k;S.msg="";S.look=null;S.rs=null;S.cc=0;go()}
+function slot(i){if(S.rs){const r=R(S.rs);r.date=S.date;r.win=i;save();S.look=r.ref;S.rs=null;S.tab="m";S.note="Rescheduled to "+nd(r.date)+", "+WIN[i]+".";go();return}S.win=i;S.hold=Date.now()+9e5;S.step=4;go()}
+function addBk(){const v=$("#bc").value.trim().toUpperCase(),c=CAT.find(x=>x.k==="book"&&x.c===v);S.bok=0;if(!c)S.bm="No book found with the code "+E(v||"(empty)")+".";else if(left(c.id,"std")<=0)S.bm=c.n+" is out of stock.";else{S.cart[c.id+"|std"]=(S.cart[c.id+"|std"]||0)+1;S.bm="Added "+c.n+".";S.bok=1}go(1)}
+function adj(id,s,d){const k=id+"|"+s,q=(S.cart[k]||0)+d;if(d>0&&left(id,s)<=0)return;if(q<=0)delete S.cart[k];else S.cart[k]=q;go(1)}
+function nx4(){const f=S.f;if(!f.sid.trim()||!f.name.trim()||f.yl===""||!f.course.trim())S.msg="Fill in your Student Number, full name, year level, and department and course.";else if(!/^\S+@\S+\.\S+$/.test(f.email))S.msg="Enter a valid email address.";else if(!Object.keys(S.cart).length)S.msg="Select at least one item to reserve.";else S.step=5;go()}
+function conf(){const f=S.f;
+if(DB.res.some(r=>open(r)&&r.sid.toLowerCase()===f.sid.trim().toLowerCase())){S.msg="This Student Number already has an active reservation. Reschedule or cancel it under Manage Appointment.";S.step=4;go();return}
+if(rem(S.date,S.win,f.br)<1||Object.keys(S.cart).some(k=>{const[i,s]=k.split("|");return left(i,s)<0})){S.msg="Sorry, that slot or one of your items just ran out. Pick again.";S.hold=0;S.cart={};S.step=3;go();return}
+const ref="RTU-"+iso(new Date()).replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+DB.res.push({ref,sid:f.sid.trim(),name:f.name.trim(),yl:f.yl,course:f.course.trim(),email:f.email.trim(),extra:f.extra,br:f.br,ty:f.ty,md:f.md,date:S.date,win:S.win,items:Object.entries(S.cart).map(([k,q])=>{const[id,sz]=k.split("|");return{id,sz,q}}),total:tot(),status:"Reserved",pay:"",exp:Date.now()+864e5});
+save();S.ref=ref;S.hold=0;S.cart={};S.step=6;go()}
+function pay(){const r=R(S.ref),m=+$("#pm").value;if(m<3){r.pay=["GCash","Maya","Online banking"][m];r.status="Paid"}else r.pay="Cashier (pay on site)";save();S.step=7;go()}
+function look(st){const a=$("#lr").value.trim().toLowerCase(),s=st?"":$("#ls").value.trim().toLowerCase();const r=DB.res.find(x=>x.ref.toLowerCase()===a&&(st||x.sid.toLowerCase()===s));if(r)S.look=r.ref;else{S.look=null;S.msg=st?"No reservation has that Reference Number.":"No reservation matches that Reference Number and Student Number."}S.cc=0;go(1)}
+function setSt(ref,st,note,pay){const r=R(ref);r.status=st;if(pay)r.pay=pay;S.cc=0;S.note=note;save();go(1)}
+function fresh(){S.step=0;S.f=F0();S.cart={};S.date="";S.win=-1;S.hold=0;S.ref="";go()}
+setInterval(()=>{const t=$("#tb");if(S.tab==="r"&&!S.rs&&S.hold&&(S.step===4||S.step===5)){const s=Math.ceil((S.hold-Date.now())/1000);if(s<=0){S.hold=0;S.cart={};S.win=-1;S.step=3;S.msg="Your 15 minutes ran out. The held slot and items were released. Pick a slot to start again.";t.hidden=true;go()}else{t.hidden=false;t.textContent="Slot and items held for "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}}else t.hidden=true},1000);
+go();
+</script></body></html>
